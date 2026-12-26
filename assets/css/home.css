@@ -1,4 +1,4 @@
-/* Landing page overrides for Editorial */
+/* Portfolio overrides for Editorial */
 body {
   --ink: #21211d;
   --paper: #f8f7f1;
@@ -55,12 +55,12 @@ a:focus-visible, #sidebar .toggle:focus-visible { outline: 2px solid var(--red);
 #header h1 span { font: var(--mono); vertical-align: top; letter-spacing: 0; display: inline-block; margin: 1em 0 0 .6em; }
 #main > .inner > section { padding: 2.25rem 0 4rem; }
 .profile { display: grid; grid-template-columns: 1.1fr 1fr; gap: 5vw; counter-reset: section; }
-.profile h2 {
+.profile h2, .records h2 {
   font: 400 2rem/1.1 var(--serif);
   letter-spacing: -.04em;
   margin: 0 0 1.25rem;
 }
-.profile h2::before {
+.profile h2::before, .records h2::before {
   counter-increment: section;
   content: counter(section, decimal-leading-zero);
   font: var(--mono);
@@ -133,4 +133,69 @@ a:focus-visible, #sidebar .toggle:focus-visible { outline: 2px solid var(--red);
 }
 @media (prefers-reduced-motion: reduce) {
   #sidebar, #sidebar .toggle { transition: none; }
+}
+
+/* Interior pages share the masthead and leave room for the landscape. */
+.interior #header h1 {
+  font-size: clamp(2.6rem, 5.8vw, 6rem);
+  text-wrap: balance;
+}
+.interior .alt > li { border-top: 1px solid var(--rule); padding: 1rem 0; }
+.interior .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+}
+.interior .row > div { width: auto; padding: 0; min-width: 0; }
+.records { counter-reset: section; }
+.records .col-3 { color: var(--red); font: var(--mono); }
+.records ul { margin-bottom: 3rem; }
+.archive > p { font: var(--mono); margin-bottom: 1.5rem; }
+.archive .alt > li {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  gap: 1.75rem 1rem;
+  padding: 1.6rem 0;
+}
+.archive h2 { font: var(--mono); color: var(--red); margin: 0; }
+.archive .row {
+  grid-column: 2;
+  grid-template-columns: 18% minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+.archive .image.fit { margin: 0; border-radius: 0; }
+.archive .image.fit img { border-radius: 0; max-height: 11rem; object-fit: contain; }
+.archive h3 {
+  font: 400 clamp(1.45rem, 2.1vw, 2rem)/1.15 var(--serif);
+  letter-spacing: -.025em;
+  margin: 0 0 .6rem;
+}
+.archive .row p { margin: 0 0 .5rem; font-size: .95rem; }
+.archive a { text-decoration: underline; text-underline-offset: 3px; }
+.resources { display: flex; gap: 1.2rem; margin: .8rem 0; }
+.resources a, .archive summary {
+  font: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--red);
+}
+.archive summary { cursor: pointer; padding: .5rem 0; width: fit-content; }
+.archive details ul { margin: .6rem 0; max-width: 68ch; }
+.archive details li { margin-bottom: .5em; }
+@media (max-width: 1280px) {
+  .publications #header h1 { background-image: url("../../images/phase.svg"); }
+  .interior #header h1 { padding-right: 23%; background-size: 19% auto; }
+}
+@media (max-width: 760px) {
+  .archive .alt > li { display: block; }
+  .archive .row { margin-top: 1rem; gap: 1rem; }
+  .records .row { grid-template-columns: 1fr; gap: .35rem; }
+}
+@media (max-width: 660px) {
+  .interior #header h1 { font-size: 9vw; }
+  .archive .row { grid-template-columns: 1fr; }
+  .archive .image.fit { width: 6rem; }
 }

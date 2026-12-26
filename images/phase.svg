@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="350" height="275" viewBox="0 0 350 275">
+  <title>Phase portrait with intersecting trajectories</title>
+  <defs>
+    <marker id="red" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2 0 4Z" fill="#c83118"/></marker>
+    <marker id="violet" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2 0 4Z" fill="#7544bd"/></marker>
+    <path id="loop" d="M241 130C274 94 346 4 281 14C219 22 181 91 241 130C287 162 366 272 282 256C223 245 185 173 241 130Z"/>
+  </defs>
+  <g stroke="#24231f" fill="none" stroke-width="1.7">
+    <path d="M8 36Q95 18 141 7M8 57C94 33 133 45 214 7M8 95C58 51 143 90 247 8M8 177C97 234 129 158 215 267M8 209C89 229 134 201 184 267M8 230L143 267M8 250L71 267"/>
+    <path d="M136 143C79 80 3 103 23 145C39 178 93 167 136 143C185 111 166 41 252 18C337 -6 330 55 274 120C252 152 355 235 319 256C277 281 209 237 183 193Q162 157 136 143Z" stroke-width="3"/>
+    <path d="M136 143C199 128 171 42 260 17C345 -6 317 54 264 120C236 154 349 229 314 254C282 274 218 236 196 191Q172 146 136 143Z"/>
+    <ellipse cx="65" cy="135" rx="30" ry="21" transform="rotate(15 65 135)"/>
+    <ellipse cx="55" cy="135" rx="14" ry="10"/>
+    <use href="#loop" stroke-width="3"/>
+    <use href="#loop" transform="translate(25 12) scale(.91)"/>
+    <use href="#loop" transform="translate(52 25) scale(.81)"/>
+    <path d="M10 267Q96 183 136 143Q171 165 268 267M46 267Q124 188 136 143Q177 157 240 267"/>
+  </g>
+  <g fill="none" stroke-width="3.8" stroke-linecap="round">
+    <g stroke="#7544bd" marker-mid="url(#violet)">
+      <path d="M163 7Q145 52 144 94T136 143Q118 178 88 204T20 267"/>
+      <path d="M340 98L307 109Q275 122 245 129Q215 136 172 147Q142 154 111 184Q84 216 33 267"/>
+    </g>
+    <g stroke="#c83118" marker-mid="url(#red)">
+      <path d="M136 143Q112 148 98 148Q69 148 55 135M136 143Q155 141 169 137Q259 104 272 50"/>
+      <path d="M241 130Q247 114 258 94Q269 73 272 50M241 130Q232 144 235 165Q246 191 274 219"/>
+    </g>
+  </g>
+  <g fill="#c83118"><circle cx="55" cy="135" r="3.5"/><circle cx="272" cy="50" r="3.5"/><circle cx="274" cy="219" r="3.5"/></g>
+</svg>

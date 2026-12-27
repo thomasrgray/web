@@ -199,37 +199,57 @@ a:focus-visible, #sidebar .toggle:focus-visible { outline: 2px solid var(--red);
 .archive .alt > li {
   display: grid;
   grid-template-columns: 5.5rem minmax(0, 1fr);
-  gap: 0 clamp(1.25rem, 2.5vw, 2.5rem);
+  gap: 0 clamp(.75rem, 1.5vw, 1.5rem);
   padding: 2rem 0;
 }
 .archive .alt > li:first-child { border-top: 0; padding-top: 0; }
 .archive h2 { font: var(--mono); color: var(--red); margin: .35rem 0 0; }
 .archive .row {
   grid-column: 2;
-  grid-template-columns: clamp(7rem, 14vw, 11.5rem) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: clamp(1.25rem, 2vw, 2rem);
   align-items: start;
 }
 .archive .row + .row { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 2rem; }
 .archive .image.fit { margin: 0; border-radius: 0; }
 .archive .image.fit img {
+  width: 100%;
   height: auto;
   border-radius: 0;
-  width: 100%;
-  aspect-ratio: 4 / 3;
   object-fit: contain;
-  object-position: center top;
+}
+.publications .archive .row { grid-template-columns: 36% minmax(0, 1fr); }
+
+/* The figure spans the citation and the button. Only the third track
+   grows when details opens, so the figure stays anchored to Summary. */
+@media (min-width: 661px) {
+  .archive .row {
+    --button-height: max(44px, 2.75rem);
+    grid-template-rows: max-content var(--button-height) auto;
+    row-gap: 0;
+  }
+  .archive .col-9 { display: contents; }
+  .archive .entry-copy { grid-area: 1 / 2; padding-bottom: .875rem; }
+  .archive details { grid-area: 2 / 2 / 4 / 3; margin: 0; }
+  .archive details > summary { height: var(--button-height); margin: 0; }
+  .archive .col-2 {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: stretch;
+    position: relative;
+  }
+  .archive .col-2 .image.fit { position: absolute; inset: 0; height: 100%; }
+  .archive .image.fit img { height: 100%; object-position: center bottom; }
 }
 .archive h3 {
   font: 400 clamp(1.45rem, 2.1vw, 2rem)/1.16 var(--serif);
   letter-spacing: -.025em;
-  margin: 0 0 .75rem;
+  margin: 0 0 .5rem;
   max-width: 48ch;
   text-wrap: pretty;
 }
 .archive .row p { margin: 0; max-width: 70ch; font-size: .95rem; line-height: 1.55; }
 .archive a { text-decoration: underline; text-underline-offset: 3px; }
-.resources { display: flex; gap: 1.25rem; flex-wrap: wrap; margin: 0 0 .75rem; }
+.resources { display: flex; gap: 1.25rem; flex-wrap: wrap; margin: 0 0 .5rem; }
 .resources a { padding: .25rem 0; }
 .resources a, .archive summary {
   font: var(--mono);
@@ -329,12 +349,13 @@ a:focus-visible, #sidebar .toggle:focus-visible { outline: 2px solid var(--red);
   .interior #header h1 { font-size: 10vw; }
   .records .row { grid-template-columns: minmax(0, 1fr); gap: .375rem; }
   .records .col-3 { text-align: left; }
-  .archive .row { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; }
+  .archive .row, .publications .archive .row { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .archive .image.fit { width: min(100%, 18rem); }
+  .archive .image.fit img { max-height: 13rem; object-position: left center; }
 }
 @media (max-width: 520px) {
-  .cv li, .archive .row { grid-template-columns: minmax(0, 1fr); }
+  .cv li { grid-template-columns: minmax(0, 1fr); }
   .cv li { gap: .35rem; }
-  .archive .image.fit { width: 8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   #sidebar, #sidebar .toggle { transition: none; }
